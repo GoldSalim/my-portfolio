@@ -53,7 +53,7 @@ export default function AboutPage() {
   return (
     <div className="w-full bg-[#EBEAE5] text-[#121ABC] overflow-x-hidden font-sans">
 
-      {/* NAV OVERLAYS — unchanged */}
+      {/* NAV OVERLAYS */}
       <div
         className={`fixed inset-0 bg-black/20 backdrop-blur-sm z-40 transition-opacity duration-500 ${
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
@@ -125,8 +125,10 @@ export default function AboutPage() {
         </Link>
       </header>
 
-      {/* HERO */}
-      <section className="relative min-h-[110vh] w-full flex flex-col justify-center items-center bg-[#F0EEE6] overflow-hidden">
+      {/* =========================================
+          HERO — ~30px more breathing room on mobile
+      ========================================= */}
+      <section className="relative w-full md:min-h-[110vh] flex flex-col justify-center items-center bg-[#F0EEE6] overflow-hidden pt-24 pb-10 md:py-0">
         <div className="relative w-full flex justify-between items-center px-[2vw] z-10 pointer-events-none">
           <h1
             className="text-[20vw] leading-none m-0 p-0 uppercase tracking-[-0.03em] text-[#1C24B6] select-none"
@@ -152,7 +154,8 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 aspect-[3/4] w-[15vw] min-w-[170px] pointer-events-none">
+        {/* Portrait only on md+ */}
+        <div className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 aspect-[3/4] w-[15vw] min-w-[170px] pointer-events-none">
           <div className="absolute inset-0 w-full h-full rounded-xl overflow-hidden shadow-2xl bg-gray-300 border-[4px] border-[#F0EEE6]">
             <Image src="/salim.jpeg" alt="Portrait" fill className="object-cover grayscale" priority />
           </div>
@@ -160,9 +163,9 @@ export default function AboutPage() {
       </section>
 
       {/* =========================================
-          BLUE GRADIENT SECTION — WIDER TEXT + ANTON FONT
+          BLUE GRADIENT SECTION — pushed down ~20px on mobile
       ========================================= */}
-      <section className="relative w-full bg-[#0A1180] bg-gradient-to-br from-[#060B4D] via-[#0A1180] to-[#141FC4] text-white py-24 md:py-32 px-[5vw] flex flex-col gap-10 md:gap-14 items-center justify-center text-center overflow-hidden">
+      <section className="relative w-full bg-[#0A1180] bg-gradient-to-br from-[#060B4D] via-[#0A1180] to-[#141FC4] text-white pt-9 md:pt-32 pb-20 md:pb-32 px-[5vw] flex flex-col gap-10 md:gap-14 items-center justify-center text-center overflow-hidden">
 
         {/* Soft glow */}
         <div
@@ -182,7 +185,7 @@ export default function AboutPage() {
           ABOUT
         </span>
 
-        {/* P1 — wide, breathing, Anton font */}
+        {/* P1 */}
         <div className="relative w-full max-w-[92vw] px-2 md:px-6">
           {paragraph1.map((line, i) => (
             <p
@@ -195,7 +198,7 @@ export default function AboutPage() {
           ))}
         </div>
 
-        {/* Divider dot — a bit more breathing room */}
+        {/* Divider dot */}
         <div className="w-3 h-3 rounded-full bg-white/70" />
 
         {/* P2 */}
