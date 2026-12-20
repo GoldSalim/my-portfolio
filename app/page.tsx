@@ -117,29 +117,29 @@ export default function Home() {
       {/* =========================================
           HERO SECTION (100vh)
       ========================================= */}
-      <section className="relative w-full min-h-[90vh] md:min-h-screen bg-[#f5f4ef] rounded-[2rem] md:rounded-[3rem] p-6 md:p-12 overflow-hidden text-[#141b9c] flex flex-col justify-between my-4 border border-[#141b9c]/10">
+      <section className="relative w-full min-h-[90vh] md:min-h-screen bg-[#f5f4ef] rounded-[2rem] md:rounded-[3rem] p-4 md:p-12 overflow-hidden text-[#141b9c] flex flex-col justify-between my-4 border border-[#141b9c]/10">
 
         {/* Central Hero Area (Typography + Rotated Center Image on md+) */}
-        <div className="relative w-full flex-1 flex items-center justify-center min-h-[380px] md:min-h-[480px]">
+        <div className="relative w-full flex-1 flex items-center justify-center min-h-[340px] md:min-h-[480px]">
 
-          {/* Giant Background Typography — stacked on mobile, side-by-side on md+ */}
-          <div className="relative z-10 w-full flex flex-col md:flex-row justify-between items-center pointer-events-none select-none">
+          {/* Giant Background Typography — single row on mobile with tight gap to fit screen */}
+          <div className="relative z-10 w-full flex flex-row justify-between items-center gap-2 md:gap-0 pointer-events-none select-none">
             <h1
-              className="text-[18vw] md:text-[20vw] leading-[0.85] m-0 p-0 uppercase text-[#141b9c] tracking-normal"
+              className="text-[21vw] md:text-[20vw] leading-[0.82] m-0 p-0 uppercase text-[#141b9c] tracking-[-0.04em]"
               style={{
                 fontFamily: 'Impact, sans-serif',
                 transform: 'scaleY(1.25)',
-                transformOrigin: 'bottom'
+                transformOrigin: 'bottom left'
               }}
             >
               GOLD
             </h1>
             <h1
-              className="text-[18vw] md:text-[20vw] leading-[0.85] m-0 p-0 uppercase text-[#141b9c] tracking-normal"
+              className="text-[21vw] md:text-[20vw] leading-[0.82] m-0 p-0 uppercase text-[#141b9c] tracking-[-0.04em]"
               style={{
                 fontFamily: 'Impact, sans-serif',
                 transform: 'scaleY(1.25)',
-                transformOrigin: 'bottom'
+                transformOrigin: 'bottom right'
               }}
             >
               SALIM
@@ -224,39 +224,35 @@ export default function Home() {
               HI! I AM GOLD SALIM
             </h2>
 
-           <div className="mt-4 flex flex-col gap-5">
-  {/* Lead line — name as the hook */}
-  <p className="text-[15px] lg:text-[17px] font-black uppercase tracking-tight leading-[1.5]">
-    <span className="underline decoration-[3px] underline-offset-[6px] decoration-[#141b9c]/40">
-      GOLD SALIM OPEYEMI
-    </span>{' '}
-    — FRONTEND DEVELOPER BUILDING{' '}
-    <span className="italic">RESPONSIVE, HIGH-PERFORMANCE</span>{' '}
-    WEB APPLICATIONS FOR MODERN BRANDS.
-  </p>
+            <div className="mt-4 flex flex-col gap-5">
+              <p className="text-[15px] lg:text-[17px] font-black uppercase tracking-tight leading-[1.5]">
+                <span className="underline decoration-[3px] underline-offset-[6px] decoration-[#141b9c]/40">
+                  GOLD SALIM OPEYEMI
+                </span>{' '}
+                — FRONTEND DEVELOPER BUILDING{' '}
+                <span className="italic">RESPONSIVE, HIGH-PERFORMANCE</span>{' '}
+                WEB APPLICATIONS FOR MODERN BRANDS.
+              </p>
 
-  {/* Supporting line — what he does */}
-  <p className="text-[13px] lg:text-[14px] font-bold uppercase tracking-tight leading-[1.55] opacity-90">
-    I TURN COMPLEX IDEAS INTO CLEAN, FAST, AND ACCESSIBLE INTERFACES — FROM LANDING PAGES AND DASHBOARDS TO FULL-SCALE WEB APPS THAT WORK BEAUTIFULLY ON EVERY SCREEN.
-  </p>
+              <p className="text-[13px] lg:text-[14px] font-bold uppercase tracking-tight leading-[1.55] opacity-90">
+                I TURN COMPLEX IDEAS INTO CLEAN, FAST, AND ACCESSIBLE INTERFACES — FROM LANDING PAGES AND DASHBOARDS TO FULL-SCALE WEB APPS THAT WORK BEAUTIFULLY ON EVERY SCREEN.
+              </p>
 
-  {/* Highlight strip — quick credibility */}
-  <div className="flex flex-wrap gap-2 pt-1">
-    {['3+ YEARS EXPERIENCE', 'CLEAN CODE', 'PIXEL-PERFECT UI', 'PERFORMANCE-FIRST'].map((tag) => (
-      <span
-        key={tag}
-        className="text-[11px] lg:text-[12px] font-black uppercase tracking-wider px-3 py-1.5 rounded-full border border-[#141b9c]/30 bg-[#141b9c]/5"
-      >
-        {tag}
-      </span>
-    ))}
-  </div>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {['3+ YEARS EXPERIENCE', 'CLEAN CODE', 'PIXEL-PERFECT UI', 'PERFORMANCE-FIRST'].map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[11px] lg:text-[12px] font-black uppercase tracking-wider px-3 py-1.5 rounded-full border border-[#141b9c]/30 bg-[#141b9c]/5"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
 
-  {/* Closing line — personality */}
-  <p className="text-[13px] lg:text-[14px] font-bold uppercase tracking-tight leading-[1.55] opacity-90">
-    PASSIONATE ABOUT WRITING MAINTAINABLE CODE, SOLVING COMPLEX PROBLEMS, AND SHIPPING PRODUCTS THAT PEOPLE ACTUALLY ENJOY USING.
-  </p>
-</div>
+              <p className="text-[13px] lg:text-[14px] font-bold uppercase tracking-tight leading-[1.55] opacity-90">
+                PASSIONATE ABOUT WRITING MAINTAINABLE CODE, SOLVING COMPLEX PROBLEMS, AND SHIPPING PRODUCTS THAT PEOPLE ACTUALLY ENJOY USING.
+              </p>
+            </div>
 
             <p className="text-[14px] lg:text-[15px] font-bold uppercase tracking-tight leading-[1.5]">
               A RESULTS-DRIVEN FRONTEND DEVELOPER WITH 3+ YEARS OF EXPERIENCE BUILDING RESPONSIVE, HIGH-PERFORMANCE WEB APPLICATIONS USING HTML5, CSS3, JAVASCRIPT, TYPESCRIPT, REACT.JS, NEXT.JS, TAILWIND CSS, AND REACT NATIVE. PASSIONATE ABOUT WRITING CLEAN, MAINTAINABLE CODE AND SOLVING COMPLEX PROBLEMS.
