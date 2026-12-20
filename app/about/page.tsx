@@ -1,5 +1,5 @@
 'use client';
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -8,22 +8,19 @@ import { useRouter } from 'next/navigation';
 // DATA
 // =========================================
 const paragraph1 = [
-  "FROM LAGOS TO THE WORLD,",
-  "GOLD SALIM OPEYEMI IS A FRONTEND DEVELOPER",
-  "KNOWN FOR BUILDING RESPONSIVE, HIGH-PERFORMANCE",
-  "WEB APPLICATIONS WITH CLEAN, MODERN CODE.",
-  "A FRONTEND DEVELOPER FOCUSED ON CREATING SEAMLESS,"
+  "I ENGINEER FAST, RESPONSIVE,",
+  "HIGH-PERFORMANCE WEB APPLICATIONS",
+  "WITH CLEAN, MODERN CODE — TURNING",
+  "IDEAS INTO SEAMLESS DIGITAL EXPERIENCES.",
 ];
 
 const paragraph2 = [
-  "USER-FRIENDLY DIGITAL EXPERIENCES.",
-  "HIS WORK BLENDS MINIMAL AESTHETICS WITH",
-  "STRONG FUNCTIONALITY AND STRUCTURED LAYOUTS.",
-  "HE SPECIALIZES IN REACT, NEXT.JS, AND UI/UX",
-  "ALWAYS EXPLORING NEW WAYS TO COMBINE CREATIVITY WITH TECHNOLOGY."
+  "MY WORK BLENDS MINIMAL DESIGN WITH",
+  "STRONG FUNCTIONALITY AND SMART LAYOUTS.",
+  "REACT, NEXT.JS & UI/UX ARE MY TOOLS —",
+  "TURNING BOLD IDEAS INTO REALITY.",
 ];
 
-// Add interface for nav items
 interface NavItem {
   name: string;
   path: string;
@@ -34,7 +31,6 @@ export default function AboutPage() {
   const [isNavigating, setIsNavigating] = useState<boolean>(false);
   const router = useRouter();
 
-  // Navigation items configuration
   const navItems: NavItem[] = [
     { name: 'HOME', path: '/' },
     { name: 'ABOUT', path: '/about' },
@@ -42,7 +38,6 @@ export default function AboutPage() {
     { name: "LET'S TALK", path: '/contact' },
   ];
 
-  // Handle navigation with smooth transition
   const handleNavigation = (path: string): void => {
     if (path) {
       setIsNavigating(true);
@@ -57,18 +52,16 @@ export default function AboutPage() {
 
   return (
     <div className="w-full bg-[#EBEAE5] text-[#121ABC] overflow-x-hidden font-sans">
-      
-      {/* =========================================
-          NAVIGATION MENU & OVERLAYS
-      ========================================= */}
-      <div 
+
+      {/* NAV OVERLAYS — unchanged */}
+      <div
         className={`fixed inset-0 bg-black/20 backdrop-blur-sm z-40 transition-opacity duration-500 ${
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={() => setIsOpen(false)}
       ></div>
 
-      <button 
+      <button
         onClick={() => setIsOpen(true)}
         className="fixed top-8 right-8 z-30 flex flex-col gap-[10px] p-2 cursor-pointer hover:opacity-80 transition-opacity"
         aria-label="Open menu"
@@ -77,13 +70,13 @@ export default function AboutPage() {
         <div className="w-9 h-[3px] bg-[#1821c9] rounded-sm"></div>
       </button>
 
-      <div 
+      <div
         className={`fixed top-0 right-0 h-full w-full md:w-[480px] bg-[#1821c9] text-white z-50 px-10 pb-12 pt-10 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-2xl flex flex-col justify-between overflow-hidden ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="relative w-full flex flex-col h-full">
-          <button 
+          <button
             onClick={() => setIsOpen(false)}
             className="absolute top-0 right-0 w-12 h-12 flex items-start justify-end cursor-pointer group"
             aria-label="Close menu"
@@ -92,39 +85,20 @@ export default function AboutPage() {
           </button>
 
           <nav className="flex flex-col mt-28 gap-0 flex-grow">
-            {navItems.map((item, idx) => {
-              if (item.path) {
-                return (
-                  <div 
-                    key={item.name}
-                    onClick={() => handleNavigation(item.path)}
-                    className="group flex justify-between items-center border-b border-white/20 py-5 cursor-pointer hover:border-white/80 transition-colors first:border-t w-full"
-                  >
-                    <h2 className="text-[56px] font-black uppercase leading-[0.85] tracking-tight font-condensed">
-                      {item.name}
-                    </h2>
-                    <span className="text-[18px] font-bold opacity-60 group-hover:opacity-100 transition-opacity tracking-wider">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                );
-              } else {
-                return (
-                  <div 
-                    key={item.name}
-                    onClick={() => setIsOpen(false)}
-                    className="group flex justify-between items-center border-b border-white/20 py-5 cursor-pointer hover:border-white/80 transition-colors first:border-t w-full"
-                  >
-                    <h2 className="text-[56px] font-black uppercase leading-[0.85] tracking-tight font-condensed">
-                      {item.name}
-                    </h2>
-                    <span className="text-[18px] font-bold opacity-60 group-hover:opacity-100 transition-opacity tracking-wider">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                );
-              }
-            })}
+            {navItems.map((item, idx) => (
+              <div
+                key={item.name}
+                onClick={() => handleNavigation(item.path)}
+                className="group flex justify-between items-center border-b border-white/20 py-5 cursor-pointer hover:border-white/80 transition-colors first:border-t w-full"
+              >
+                <h2 className="text-[56px] font-black uppercase leading-[0.85] tracking-tight font-condensed">
+                  {item.name}
+                </h2>
+                <span className="text-[18px] font-bold opacity-60 group-hover:opacity-100 transition-opacity tracking-wider">
+                  0{idx + 1}
+                </span>
+              </div>
+            ))}
           </nav>
 
           <div className="flex gap-3 mt-4">
@@ -151,74 +125,86 @@ export default function AboutPage() {
         </Link>
       </header>
 
-      {/* =========================================
-          HERO SECTION
-      ========================================= */}
+      {/* HERO */}
       <section className="relative min-h-[110vh] w-full flex flex-col justify-center items-center bg-[#F0EEE6] overflow-hidden">
-  <div className="relative w-full flex justify-between items-center px-[2vw] z-10 pointer-events-none">
-    
-    <h1 
-      className="text-[20vw] leading-none m-0 p-0 uppercase tracking-[-0.03em] text-[#1C24B6] select-none"
-      style={{ 
-        fontFamily: 'Impact, sans-serif',
-        transform: 'scaleY(1.15)',
-        transformOrigin: 'center left' 
-      }}
-    >
-      GOLD
-    </h1>
+        <div className="relative w-full flex justify-between items-center px-[2vw] z-10 pointer-events-none">
+          <h1
+            className="text-[20vw] leading-none m-0 p-0 uppercase tracking-[-0.03em] text-[#1C24B6] select-none"
+            style={{ fontFamily: 'Impact, sans-serif', transform: 'scaleY(1.15)', transformOrigin: 'center left' }}
+          >
+            GOLD
+          </h1>
 
-    <div className="relative">
-      <h1 
-        className="text-[20vw] leading-none m-0 p-0 uppercase tracking-[-0.03em] text-[#1C24B6] select-none"
-        style={{ 
-          fontFamily: 'Impact, sans-serif',
-          transform: 'scaleY(1.15)',
-          transformOrigin: 'center right' 
-        }}
-      >
-        SALIM
-      </h1>
-      
-      <div className="absolute top-[85%] right-[-5%] w-[70%] z-40 opacity-90">
-        <svg viewBox="0 0 350 150" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto text-[#1C24B6]">
-          <path d="M 80 30 C 10 0, -30 80, 40 120 C 110 160, 170 60, 120 40 C 70 20, 30 70, 60 110 C 90 150, 130 90, 150 80 C 170 70, 180 70, 180 85 C 180 100, 160 110, 170 110 C 190 110, 280 80, 320 70" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M 335 78 L 342 85" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-        </svg>
-      </div>
-    </div>
-  </div>
+          <div className="relative">
+            <h1
+              className="text-[20vw] leading-none m-0 p-0 uppercase tracking-[-0.03em] text-[#1C24B6] select-none"
+              style={{ fontFamily: 'Impact, sans-serif', transform: 'scaleY(1.15)', transformOrigin: 'center right' }}
+            >
+              SALIM
+            </h1>
 
-  {/* Profile Image - Updated to salim.jpeg */}
-  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 aspect-[3/4] w-[15vw] min-w-[170px] pointer-events-none">
-    <div className="absolute inset-0 w-full h-full rounded-xl overflow-hidden shadow-2xl bg-gray-300 border-[4px] border-[#F0EEE6]">
-      <Image src="/salim.jpeg" alt="Portrait" fill className="object-cover grayscale" priority />
-    </div>
-  </div>
-</section>
+            <div className="absolute top-[85%] right-[-5%] w-[70%] z-40 opacity-90">
+              <svg viewBox="0 0 350 150" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto text-[#1C24B6]">
+                <path d="M 80 30 C 10 0, -30 80, 40 120 C 110 160, 170 60, 120 40 C 70 20, 30 70, 60 110 C 90 150, 130 90, 150 80 C 170 70, 180 70, 180 85 C 180 100, 160 110, 170 110 C 190 110, 280 80, 320 70" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M 335 78 L 342 85" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 aspect-[3/4] w-[15vw] min-w-[170px] pointer-events-none">
+          <div className="absolute inset-0 w-full h-full rounded-xl overflow-hidden shadow-2xl bg-gray-300 border-[4px] border-[#F0EEE6]">
+            <Image src="/salim.jpeg" alt="Portrait" fill className="object-cover grayscale" priority />
+          </div>
+        </div>
+      </section>
+
       {/* =========================================
-          BLUE TEXT SECTION - PROFESSIONAL SUMMARY
+          BLUE GRADIENT SECTION — WIDER TEXT + ANTON FONT
       ========================================= */}
-      <section className="relative w-full bg-[#121ABC] text-[#EBEAE5] py-32 px-[6vw] flex flex-col gap-16 md:gap-24 items-center justify-center text-center overflow-hidden">
-        
-        <div className="w-full max-w-[90vw]">
+      <section className="relative w-full bg-[#0A1180] bg-gradient-to-br from-[#060B4D] via-[#0A1180] to-[#141FC4] text-white py-24 md:py-32 px-[5vw] flex flex-col gap-10 md:gap-14 items-center justify-center text-center overflow-hidden">
+
+        {/* Soft glow */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-30"
+          style={{
+            background:
+              'radial-gradient(55% 55% at 50% 35%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 60%)',
+          }}
+        />
+
+        {/* Faint outline word */}
+        <span
+          className="pointer-events-none select-none absolute -top-6 left-1/2 -translate-x-1/2 text-[22vw] uppercase opacity-[0.07] whitespace-nowrap"
+          style={{ fontFamily: 'Anton, Impact, sans-serif' }}
+        >
+          ABOUT
+        </span>
+
+        {/* P1 — wide, breathing, Anton font */}
+        <div className="relative w-full max-w-[92vw] px-2 md:px-6">
           {paragraph1.map((line, i) => (
-            <p 
+            <p
               key={i}
-              className="text-[6vw] md:text-[5vw] lg:text-[4.5vw] leading-[1.05] font-black uppercase tracking-tighter transition-all duration-300 hover:opacity-80"
-              style={{ fontFamily: 'Impact, sans-serif' }}
+              className="text-[6vw] md:text-[4.6vw] lg:text-[4.2vw] leading-[1.15] font-normal uppercase tracking-[0.02em] transition-all duration-300 hover:opacity-80"
+              style={{ fontFamily: 'Anton, "Arial Narrow", Impact, sans-serif' }}
             >
               {line}
             </p>
           ))}
         </div>
 
-        <div className="w-full max-w-[90vw]">
+        {/* Divider dot — a bit more breathing room */}
+        <div className="w-3 h-3 rounded-full bg-white/70" />
+
+        {/* P2 */}
+        <div className="relative w-full max-w-[92vw] px-2 md:px-6">
           {paragraph2.map((line, i) => (
-            <p 
+            <p
               key={i}
-              className="text-[6vw] md:text-[5vw] lg:text-[4.5vw] leading-[1.05] font-black uppercase tracking-tighter transition-all duration-300 hover:opacity-80"
-              style={{ fontFamily: 'Impact, sans-serif' }}
+              className="text-[6vw] md:text-[4.6vw] lg:text-[4.2vw] leading-[1.15] font-normal uppercase tracking-[0.02em] transition-all duration-300 hover:opacity-80"
+              style={{ fontFamily: 'Anton, "Arial Narrow", Impact, sans-serif' }}
             >
               {line}
             </p>
@@ -226,17 +212,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* =========================================
-          SKILLS AND EXPERTISE SECTION
-      ========================================= */}
+      {/* SKILLS */}
       <section className="relative w-full bg-[#EBEAE5] text-[#121ABC] py-24 px-[6vw]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
-          
           <div className="flex flex-col">
-            <h2 
-              className="text-[22px] md:text-[28px] font-black uppercase tracking-tight mb-6" 
-              style={{ fontFamily: 'Impact, sans-serif' }}
-            >
+            <h2 className="text-[22px] md:text-[28px] font-black uppercase tracking-tight mb-6" style={{ fontFamily: 'Impact, sans-serif' }}>
               TECHNICAL SKILLS
             </h2>
             <p className="text-[16px] md:text-[18px] font-bold uppercase leading-[1.4] max-w-[90%]">
@@ -245,36 +225,22 @@ export default function AboutPage() {
           </div>
 
           <div className="flex flex-col w-full mt-2 md:mt-0">
-            {[
-              'REACT.JS & NEXT.JS', 
-              'TYPESCRIPT & JAVASCRIPT', 
-              'TAILWIND CSS', 
-              'REST API INTEGRATION'
-            ].map((skill, i) => (
-              <div 
-                key={i} 
-                className="py-5 border-b-[1.5px] border-dashed border-[#121ABC]/60 w-full first:pt-0"
-              >
-                <h3 className="text-[24px] md:text-[28px] font-bold uppercase tracking-tight leading-none m-0">
+            {['REACT.JS & NEXT.JS', 'TYPESCRIPT & JAVASCRIPT', 'TAILWIND CSS', 'REST API INTEGRATION'].map((skill, i) => (
+              <div key={i} className="group py-5 border-b-[1.5px] border-dashed border-[#121ABC]/60 w-full first:pt-0 flex items-center justify-between">
+                <h3 className="text-[24px] md:text-[28px] font-bold uppercase tracking-tight leading-none m-0 transition-transform duration-300 group-hover:translate-x-2">
                   {skill}
                 </h3>
+                <span className="text-[13px] font-black opacity-0 group-hover:opacity-60 transition-opacity">0{i + 1}</span>
               </div>
             ))}
           </div>
-          
         </div>
       </section>
 
-      {/* =========================================
-          CLIENTS SECTION
-      ========================================= */}
+      {/* CLIENTS */}
       <section className="relative w-full bg-[#EBEAE5] py-24 px-[6vw] flex flex-col md:flex-row justify-between items-center gap-12 md:gap-8">
-        
         <div className="w-full md:w-[40%]">
-          <h2 
-            className="text-[#121ABC] text-[24px] md:text-[28px] font-black uppercase tracking-tight mb-4"
-            style={{ fontFamily: 'Impact, sans-serif' }}
-          >
+          <h2 className="text-[#121ABC] text-[24px] md:text-[28px] font-black uppercase tracking-tight mb-4" style={{ fontFamily: 'Impact, sans-serif' }}>
             COMPANIES I'VE WORKED WITH
           </h2>
           <p className="text-[#121ABC] text-[14px] md:text-[15px] font-bold uppercase leading-snug">
@@ -286,56 +252,47 @@ export default function AboutPage() {
         </div>
 
         <div className="w-full md:w-[55%] grid grid-cols-2 gap-2">
-          
-          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px]">
+          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px] hover:scale-[1.02] transition-transform">
             <span className="text-black font-semibold text-2xl tracking-tighter flex items-center gap-2">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" strokeLinecap="round" strokeLinejoin="round"/></svg>
               All Tech
             </span>
           </div>
-          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px]">
+          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px] hover:scale-[1.02] transition-transform">
             <svg viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" className="w-12 h-12"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-4a6 6 0 100-12 6 6 0 000 12zm0-4a2 2 0 100-4 2 2 0 000 4z"/></svg>
           </div>
-
-          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px]">
+          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px] hover:scale-[1.02] transition-transform">
             <span className="text-black font-bold text-xl flex items-center gap-2">
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8"><path d="M12 2v20m10-10H2m17.07-7.07l-14.14 14.14M19.07 19.07L4.93 4.93"/></svg>
               Nuvin Lab
             </span>
           </div>
-          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px]">
+          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px] hover:scale-[1.02] transition-transform">
             <span className="text-black font-bold text-xl flex items-center gap-2">
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
               VELTO
             </span>
           </div>
-
-          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px]">
+          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px] hover:scale-[1.02] transition-transform">
             <div className="flex -space-x-4">
               <div className="w-10 h-10 rounded-full border-2 border-black"></div>
               <div className="w-10 h-10 rounded-full border-2 border-black bg-gray-200"></div>
               <div className="w-10 h-10 rounded-full border-2 border-black bg-gray-400"></div>
             </div>
           </div>
-          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px]">
+          <div className="bg-[#F5F4F0] rounded-xl flex items-center justify-center h-[140px] md:h-[200px] hover:scale-[1.02] transition-transform">
             <span className="text-black font-black text-4xl tracking-tighter">GS</span>
           </div>
-
         </div>
       </section>
 
-      {/* =========================================
-          WORK EXPERIENCE SECTION
-      ========================================= */}
+      {/* EXPERIENCE */}
       <section className="relative w-full bg-[#EBEAE5] text-[#121ABC] py-24 px-[6vw]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
-          
           <div className="flex flex-col">
-            <h2 className="text-sm font-bold uppercase tracking-[0.2em] mb-8 opacity-90">
-              WORK EXPERIENCE
-            </h2>
+            <h2 className="text-sm font-bold uppercase tracking-[0.2em] mb-8 opacity-90">WORK EXPERIENCE</h2>
             <p className="text-[18px] md:text-[20px] font-bold uppercase leading-[1.4] max-w-md">
-              Working with studios, startups, and global clients to create modern digital experiences focused on clarity, structure, and strong visual systems. Over the years, I have collaborated on branding, UI/UX, and interactive projects across multiple industries.
+              WORKING WITH STUDIOS, STARTUPS, AND GLOBAL CLIENTS TO CREATE MODERN DIGITAL EXPERIENCES FOCUSED ON CLARITY, STRUCTURE, AND STRONG VISUAL SYSTEMS. OVER THE YEARS, I HAVE COLLABORATED ON BRANDING, UI/UX, AND INTERACTIVE PROJECTS ACROSS MULTIPLE INDUSTRIES.
             </p>
           </div>
 
@@ -345,33 +302,20 @@ export default function AboutPage() {
               { role: 'FREELANCE, FRONTEND DEVELOPER', date: '2024 — PRESENT' },
               { role: 'UNIVERSITY COMMUNITY SERVICE GROUP', date: '2022 — 2023' },
             ].map((job, idx) => (
-              <div 
-                key={idx} 
-                className="flex justify-between items-center py-6 border-b border-dashed border-[#121ABC]/30"
-              >
-                <span className="text-[16px] font-bold uppercase tracking-wide">
-                  {job.role}
-                </span>
-                <span className="text-[16px] font-bold uppercase tracking-wide whitespace-nowrap ml-4">
-                  {job.date}
-                </span>
+              <div key={idx} className="flex justify-between items-center py-6 border-b border-dashed border-[#121ABC]/30 group">
+                <span className="text-[16px] font-bold uppercase tracking-wide transition-transform duration-300 group-hover:translate-x-2">{job.role}</span>
+                <span className="text-[16px] font-bold uppercase tracking-wide whitespace-nowrap ml-4">{job.date}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* =========================================
-          EDUCATION SECTION
-      ========================================= */}
+      {/* EDUCATION */}
       <section className="relative w-full bg-[#EBEAE5] text-[#121ABC] py-24 px-[6vw] border-t border-[#121ABC]/10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
-          
           <div className="flex flex-col">
-            <h2 
-              className="text-[22px] md:text-[28px] font-black uppercase tracking-tight mb-6" 
-              style={{ fontFamily: 'Impact, sans-serif' }}
-            >
+            <h2 className="text-[22px] md:text-[28px] font-black uppercase tracking-tight mb-6" style={{ fontFamily: 'Impact, sans-serif' }}>
               EDUCATION
             </h2>
           </div>
@@ -382,19 +326,10 @@ export default function AboutPage() {
               { school: 'FEDERAL GOVERNMENT COLLEGE, ILORIN', degree: 'SENIOR SECONDARY CERTIFICATE', date: '2013 — 2019' },
               { school: 'NERDC STAFF SCHOOL', degree: 'FIRST SCHOOL LEAVING CERTIFICATE', date: '2007 — 2013' },
             ].map((edu, idx) => (
-              <div 
-                key={idx} 
-                className="py-6 border-b border-dashed border-[#121ABC]/30"
-              >
-                <h3 className="text-[18px] md:text-[20px] font-black uppercase tracking-tight leading-tight">
-                  {edu.school}
-                </h3>
-                <p className="text-[14px] md:text-[15px] font-bold uppercase tracking-wide opacity-80 mt-1">
-                  {edu.degree}
-                </p>
-                <span className="text-[13px] font-bold uppercase tracking-wide opacity-60">
-                  {edu.date}
-                </span>
+              <div key={idx} className="py-6 border-b border-dashed border-[#121ABC]/30 group">
+                <h3 className="text-[18px] md:text-[20px] font-black uppercase tracking-tight leading-tight transition-transform duration-300 group-hover:translate-x-2">{edu.school}</h3>
+                <p className="text-[14px] md:text-[15px] font-bold uppercase tracking-wide opacity-80 mt-1">{edu.degree}</p>
+                <span className="text-[13px] font-bold uppercase tracking-wide opacity-60">{edu.date}</span>
               </div>
             ))}
           </div>
